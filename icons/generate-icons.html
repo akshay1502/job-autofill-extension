@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+  Open this file in a browser to generate the extension icons.
+  Right-click each canvas → "Save image as" → save as icon16.png, icon48.png, icon128.png
+  Or click the download buttons to auto-download all sizes.
+-->
+<html>
+<head>
+  <title>Icon Generator</title>
+  <style>
+    body { font-family: sans-serif; padding: 30px; background: #f5f5f5; }
+    .icon-row { display: flex; gap: 30px; align-items: flex-end; margin-bottom: 30px; }
+    canvas { border: 1px solid #ddd; background: white; }
+    .item { text-align: center; }
+    button { margin-top: 8px; padding: 6px 14px; background: #FF6B35; color: white; border: none;
+             border-radius: 6px; cursor: pointer; font-size: 13px; display: block; width: 100%; }
+    h2 { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Keka Autofill — Icon Generator</h2>
+  <p style="color:#666;margin-bottom:24px">Click download buttons to save icons, then place them in the <code>icons/</code> folder.</p>
+  <div class="icon-row" id="icons"></div>
+
+  <script>
+    const sizes = [16, 48, 128];
+
+    function drawIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const r = size * 0.25;
+
+      // Background rounded rect
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#FF6B35');
+      grad.addColorStop(1, '#f7541b');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // White lines (document icon feel)
+      ctx.strokeStyle = 'white';
+      ctx.lineCap = 'round';
+      const lw = Math.max(1, size / 16);
+      ctx.lineWidth = lw;
+
+      const pad = size * 0.25;
+      const lx = pad;
+      const rx = size - pad;
+      const y1 = size * 0.32;
+      const y2 = size * 0.5;
+      const y3 = size * 0.68;
+
+      ctx.beginPath(); ctx.moveTo(lx, y1); ctx.lineTo(rx, y1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lx, y2); ctx.lineTo(size * 0.65, y2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lx, y3); ctx.lineTo(size * 0.75, y3); ctx.stroke();
+
+      return canvas;
+    }
+
+    const container = document.getElementById('icons');
+
+    sizes.forEach(size => {
+      const canvas = drawIcon(size);
+      const div = document.createElement('div');
+      div.className = 'item';
+
+      const label = document.createElement('div');
+      label.textContent = `${size}×${size}`;
+      label.style.marginBottom = '6px';
+      label.style.fontSize = '12px';
+      label.style.color = '#666';
+
+      const btn = document.createElement('button');
+      btn.textContent = `Download icon${size}.png`;
+      btn.onclick = () => {
+        const a = document.createElement('a');
+        a.download = `icon${size}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+
+      div.appendChild(label);
+      div.appendChild(canvas);
+      div.appendChild(btn);
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>
