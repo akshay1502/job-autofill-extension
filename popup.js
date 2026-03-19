@@ -7,6 +7,8 @@ const FIELD_LABELS = {
   // Contact
   email: 'Email',
   phone: 'Phone',
+  gender: 'Gender',
+  dob: 'Date of Birth',
   // Social / Links
   linkedin: 'LinkedIn',
   github: 'GitHub',
@@ -15,7 +17,6 @@ const FIELD_LABELS = {
   leetcode: 'LeetCode',
   // Professional
   currentCompany: 'Company',
-  currentLocation: 'Location',
   totalExperience: 'Experience',
   currentCTC: 'Current CTC',
   expectedCTC: 'Expected CTC',

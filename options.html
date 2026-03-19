@@ -103,10 +103,19 @@
               <label for="phone">Phone / Mobile</label>
               <input type="tel" id="phone" placeholder="e.g. +91 9876543210" autocomplete="tel">
             </div>
-            <div class="form-group full-width">
-              <label for="currentLocation">Current Location / City</label>
-              <input type="text" id="currentLocation" placeholder="e.g. Bengaluru, Karnataka">
-              <p class="field-hint">Used for "Current Location" or general city fields on job forms.</p>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender">
+                <option value="">-- Select --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" autocomplete="bday">
             </div>
           </div>
           <div class="computed-tip">

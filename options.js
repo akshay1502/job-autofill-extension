@@ -28,8 +28,8 @@ const TEXT_FIELDS = [
   'firstName', 'middleName', 'lastName',
   // Contact
   'email', 'phone',
-  // Location
-  'currentLocation',
+  // Personal details
+  'gender', 'dob',
   // Social profiles
   'linkedin', 'github', 'twitter', 'instagram', 'leetcode',
   // Address breakdown

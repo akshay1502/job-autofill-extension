@@ -95,6 +95,42 @@ const FIELD_MAP = [
     type: 'text',
   },
 
+  // ── Personal details ──────────────────────────────────────────────────────────
+  {
+    key: 'gender',
+    selectors: [
+      'select[formcontrolname*="gender" i]',
+      'select[name*="gender" i]',
+      'select[id*="gender" i]',
+      'input[formcontrolname*="gender" i]',
+      'input[name*="gender" i]',
+      'input[id*="gender" i]',
+      'input[placeholder*="gender" i]',
+    ],
+    labelPatterns: ['gender', 'sex'],
+    type: 'text',
+    alsoSelect: true,
+  },
+  {
+    key: 'dob',
+    selectors: [
+      'input[type="date"][formcontrolname*="dob" i]',
+      'input[type="date"][name*="dob" i]',
+      'input[type="date"][id*="dob" i]',
+      'input[type="date"][formcontrolname*="birth" i]',
+      'input[type="date"][name*="birth" i]',
+      'input[type="date"][id*="birth" i]',
+      'input[formcontrolname*="dateofbirth" i]',
+      'input[formcontrolname*="date_of_birth" i]',
+      'input[name*="dateofbirth" i]',
+      'input[name*="date_of_birth" i]',
+      'input[placeholder*="date of birth" i]',
+      'input[placeholder*="birth date" i]',
+    ],
+    labelPatterns: ['date of birth', 'dob', 'birth date', 'birthdate'],
+    type: 'text',
+  },
+
   // ── Address fields ─────────────────────────────────────────────────────────────
   {
     key: 'flatNo',
@@ -269,18 +305,6 @@ const FIELD_MAP = [
       'input[placeholder*="current company" i]',
     ],
     labelPatterns: ['company', 'current company', 'employer', 'organization', 'current employer'],
-    type: 'text',
-  },
-  {
-    key: 'currentLocation',
-    selectors: [
-      'input[formcontrolname*="location" i]',
-      'input[name*="location" i]',
-      'input[id*="location" i]',
-      'input[placeholder*="location" i]',
-      'input[placeholder*="current location" i]',
-    ],
-    labelPatterns: ['location', 'current location', 'current city'],
     type: 'text',
   },
   {
